@@ -12,7 +12,61 @@ try:
 
     co.execute(text("""
         SELECT 
-        ;
+            EXTRACT(YEAR FROM EventDate) AS Year,
+            ReportStatus,
+            COUNT(*) AS EventCount
+        FROM Event
+        GROUP BY Year, ReportStatus
+        ORDER BY Year, ReportStatus;
+
+        SELECT 
+            Model,
+            COUNT(*) AS InvolvementCount
+        FROM Aircraft
+        JOIN Event USING (RegistrationNumber)
+        GROUP BY Model
+        ORDER BY InvolvementCount DESC;
+
+        SELECT 
+            a.AirportCode,
+            a.AirportName,
+            a.Country,
+            a.Latitude,
+            a.Longitude,
+            COUNT(e.EventId) AS EventCount
+        FROM Event e
+        JOIN Airport a ON e.AirportCode = a.AirportCode
+        GROUP BY a.AirportCode, a.AirportName, a.Country, a.Latitude, a.Longitude
+        ORDER BY EventCount DESC;
+
+        SELECT 
+            PhaseOfFlight,
+            COUNT(*) AS EventCount
+        FROM Flight
+        JOIN Event USING (FlightId)
+        GROUP BY PhaseOfFlight
+        ORDER BY EventCount DESC;
+
+
+        SELECT 
+            WeatherCondition,
+            COUNT(*) AS EventCount
+        FROM Weather
+        JOIN Event USING (EventId)
+        GROUP BY WeatherCondition
+        ORDER BY EventCount DESC;
+
+
+        SELECT 
+            w.WeatherCondition,
+            i.InjurySeverity,
+            COUNT(*) AS Count
+        FROM Injuries i
+        JOIN Weather w ON i.EventId = w.EventId
+        GROUP BY w.WeatherCondition, i.InjurySeverity
+        ORDER BY Count DESC;
+
+
     """))
 
 except exc.SQLAlchemyError as e:
