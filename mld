@@ -39,7 +39,75 @@
     Total.Uninjured
     Injury.Severity
     
+1. Événement (Event)
+    Event.Id (PK)
+    Accident.Number
+    Event.Date
+    Airport.Code (FK)
+    Registration.Number (FK)
+    Flight.Id (FK)
+    Report.Status
+    Publication.Date
+
+2. Aéroport (Airport)
+    Airport.Code (PK)
+    Airport.Name
+    Country
+    Latitude
+    Longitude
+
+3. Avion (Aircraft)
+    Registration.Number (PK)
+    Make
+    Model
+    Aircraft.damage
+    Aircraft.Category
+    Amateur.Built
+    Number.of.Engines
+    Engine.Type
+
+4. Vol (Flight)
+    Flight.Id (PK)
+    Registration.Number (FK)
+    Purpose.of.flight
+    FAR.Description
+    Schedule
+    Air.carrier
+    Broad.phase.of.flight
+
+5. Blessures (Injuries)
+    Event.Id (FK)
+    Total.Fatal.Injuries
+    Total.Serious.Injuries
+    Total.Minor.Injuries
+    Total.Uninjured
+    Injury.Severity
+
+6. Météo (Weather)
+    Event.Id (FK)
+    Weather.Condition
     
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
     
     
     
