@@ -1,0 +1,61 @@
+1. Événement (Event)
+    Event.Id (PK)
+    Accident.Number
+    Event.Date
+    Location
+    Country
+    Latitude, Longitude
+    Weather.Condition
+    Broad.phase.of.flight
+    Report.Status
+    Publication.Date
+    
+
+2. Aéroport (Airport)
+    Airport.Code (PK)
+    Airport.Name
+
+3. Avion (Aircraft)
+    Registration.Number (PK)
+    Make
+    Model
+    Aircraft.damage
+    Aircraft.Category
+    Amateur.Built
+    Number.of.Engines
+    Engine.Type
+    
+4. Vol (Flight)
+    Purpose.of.flight
+    FAR.Description
+    Schedule
+    Air.carrier
+
+5. Blessures (Injuries)
+    Event.Id (FK)
+    Total.Fatal.Injuries
+    Total.Serious.Injuries
+    Total.Minor.Injuries
+    Total.Uninjured
+    Injury.Severity
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
