@@ -165,13 +165,22 @@ with engine.connect() as conn:
     """
     df9 = pd.read_sql_query(text(query9), conn)
 
-    plt.scatter(df9['longitude'], df9['latitude'], s=df9['count'] * 10, c=df9['count'], cmap='viridis')
-    plt.colorbar(label="Nombre d'événements")
-    plt.title("Cartographie des zones géographiques à risque")
-    plt.xlabel("Longitude")
-    plt.ylabel("Latitude")
-    plt.tight_layout()
-    plt.show()
+     # centre géographique approximatif des USA
+    m = folium.Map(location=[39.8283, -98.5795], zoom_start=4)
+
+    for _, row in df9.iterrows():
+    folium.CircleMarker(
+        location=[float(row['latitude']), float(row['longitude'])],
+        radius=5 + row['count'],  # taille proportionnelle au nombre d’événements
+        popup=f"Evenements: {row['count']}",
+        color='crimson',
+        fill=True,
+        fill_color='crimson'
+    ).add_to(m)
+
+    # Enregistre la carte dans un fichier HTML
+    m.save("map_etats_unis.html")
+
 
     # 10. Distribution des événements selon la phase de vol
     query10 = """
